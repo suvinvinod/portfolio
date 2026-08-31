@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUVIN V P | 3D Cyber-Silicon & FPGA Hardware Portfolio</title>
+  <meta name="description" content="Portfolio of Suvin V P: Electronics & Computer Engineering undergraduate at VIT Chennai. Specialist in VLSI/FPGA Hardware Architecture, Cache Optimization, and Offensive/Defensive Cybersecurity.">
+  
+  <!-- Google Fonts: Orbitron, Rajdhani, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700;800&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome Icons for High-Tech HUD -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Three.js Canvas Container -->
+  <div id="webgl-canvas-container"></div>
+
+  <!-- CRT Scanline & Silicon Grid Overlays -->
+  <div class="crt-overlay"></div>
+  <div class="circuit-grid-bg"></div>
+
+  <div class="app-wrapper">
+    <!-- ====================================================================
+         TOP HUD BAR
+         ==================================================================== -->
+    <header class="top-hud">
+      <a href="#hero" class="hud-brand">
+        <div class="chip-glyph">μP</div>
+        <div class="brand-text">
+          <span class="brand-name">SUVIN V P</span>
+          <span class="brand-role">FPGA ARCHITECT • CYBER DEFENSE</span>
+        </div>
+      </a>
+
+      <nav class="hud-nav">
+        <a href="#hero" class="nav-link active">Nexus</a>
+        <a href="#lab" class="nav-link">Hardware Lab</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Arsenal</a>
+        <a href="#terminal" class="nav-link">Terminal</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#contact" class="nav-link">Secure Comms</a>
+      </nav>
+
+      <div class="hud-controls">
+        <!-- Dual Mode Switcher -->
+        <button id="theme-toggle-btn" class="theme-switch-btn" title="Toggle Silicon / Cyber Matrix Mode">
+          <span class="theme-indicator-dot"></span>
+          <span id="theme-mode-label">FPGA SILICON</span>
+        </button>
+
+        <!-- Audio FX Toggle -->
+        <button id="audio-toggle-btn" class="audio-btn" title="Toggle Cyber Audio Synthesizer">
+          <span id="audio-icon">🔊</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+        <!-- ====================================================================
+         TELEMETRY HUD TICKER WITH LIVE 3D STAGE TRACKER
+         ==================================================================== -->
+    <div class="telemetry-ticker">
+      <div class="ticker-group">
+        <div class="ticker-item"><i class="fas fa-cube" style="color:var(--color-primary);"></i> 3D CORE: <span class="val" id="hud-active-stage">STAGE 0: NEXUS CORE</span></div>
+        <div class="ticker-item"><i class="fas fa-microchip"></i> ARCH: <span class="val">FPGA Verilog / VLSI</span></div>
+        <div class="ticker-item"><i class="fas fa-shield-alt"></i> SECURITY: <span class="val">Pen-Testing & Network Sec</span></div>
+      </div>
+      <div class="ticker-group">
+        <div class="ticker-item"><i class="fas fa-certificate"></i> CERTIFIED: <span class="accent">Oracle Java • ISRO • IISc CeNSE</span></div>
+        <div class="ticker-item"><i class="fas fa-university"></i> VIT CHENNAI <span class="val">CLASS OF 2027</span></div>
+        <div class="ticker-item"><i class="fas fa-clock"></i> <span id="telemetry-clock">2026-08-31 00:00:00 UTC</span></div>
+      </div>
+    </div>
+    <!-- 3D Scroll Progress Line -->
+    <div style="width: 100%; height: 2px; background: rgba(255,255,255,0.05); position: sticky; top: 52px; z-index: 101;">
+      <div id="hud-scroll-progress-fill" style="width: 0%; height: 100%; background: var(--color-primary); box-shadow: 0 0 8px var(--color-primary); transition: width 0.1s linear;"></div>
+    </div>
+
+    <main>
+      <!-- ====================================================================
+           HERO SECTION: 3D CYBER-SILICON NEXUS
+           ==================================================================== -->
+      <section id="hero" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge-row">
+                <span class="status-badge">
+                  <span class="theme-indicator-dot"></span>
+                  SYSTEM STATUS: OPERATIONAL
+                </span>
+                <span class="status-badge">
+                  <i class="fas fa-code-branch"></i>
+                  VLSI • FPGA • CYBERSECURITY
+                </span>
+              </div>
+
+              <h1 class="hero-title">
+                SUVIN V P<br>
+                <span class="glow-name">HARDWARE ARCHITECT & CYBER DEFENDER</span>
+              </h1>
+
+              <div class="hero-subtitle">
+                Silicon Logic // Cache Microarchitecture // Offensive Security
+              </div>
+
+              <p class="hero-desc">
+                Electronics and Computer Engineering undergraduate at <strong>Vellore Institute of Technology (VIT Chennai, Class of 2027)</strong>.
+                Pioneering research in <strong>VIPT Cache Hit Latency Optimization (SEESAW)</strong>, custom <strong>4-Bit FPGA Microprocessor Design</strong> in Verilog, and rigorous <strong>Cybersecurity Penetration Testing</strong> across networks and web apps.
+              </p>
+
+              <!-- Quick Metrics -->
+              <div class="hero-stats-grid">
+                <div class="stat-box">
+                  <span class="stat-num">10-12%</span>
+                  <span class="stat-label">Cache Hit Latency Cut (SEESAW)</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-num">100 MHz</span>
+                  <span class="stat-label">FPGA Pipeline Frequency</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-num">6+</span>
+                  <span class="stat-label">Production Hardware & Cyber Projects</span>
+                </div>
+              </div>
+
+              <div class="hero-cta-group">
+                <a href="#lab" class="btn-primary">
+                  <i class="fas fa-bolt"></i> Test Hardware Lab
+                </a>
+                <a href="#terminal" class="btn-secondary">
+                  <i class="fas fa-terminal"></i> Launch CLI
+                </a>
+                <a href="#projects" class="btn-outline">
+                  <i class="fas fa-project-diagram"></i> View Vault
+                </a>
+              </div>
+            </div>
+
+            <!-- 3D Viewport Crosshair HUD -->
+            <div class="hero-3d-hud">
+              <div class="hud-crosshairs">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+              </div>
+              <div class="canvas-hint">
+                <i class="fas fa-arrows-alt"></i> MOVE CURSOR / DRAG TO INSPECT 3D FPGA DIE
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           INTERACTIVE HARDWARE BENCH & LAB (ALU + VIPT Cache)
+           ==================================================================== -->
+      <section id="lab" class="lab-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Interactive Hardware Verification Bench</span>
+            <h2 class="section-title">Silicon Logic & Cache Lab</h2>
+            <p class="section-subtitle">
+              Live simulation of Suvin's custom 4-Bit FPGA Arithmetic Logic Unit (ALU) pipeline and the research-backed SEESAW VIPT Cache Hit latency optimizer.
+            </p>
+          </div>
+
+          <div class="lab-tabs">
+            <button class="lab-tab-btn active" data-tab="alu">
+              <i class="fas fa-microchip"></i> 4-Bit FPGA ALU Simulator
+            </button>
+            <button class="lab-tab-btn" data-tab="cache">
+              <i class="fas fa-memory"></i> SEESAW VIPT Cache Bench
+            </button>
+          </div>
+
+          <!-- PANEL 1: 4-Bit ALU Simulator -->
+          <div id="lab-panel-alu" class="lab-panel active">
+            <div class="alu-card">
+              <div class="sim-grid">
+                <!-- Controls Column -->
+                <div class="alu-controls">
+                  <!-- Register A -->
+                  <div class="bit-switch-group">
+                    <div class="switch-label">
+                      <span><i class="fas fa-toggle-on"></i> REGISTER A (4-BIT INPUT)</span>
+                      <span class="hex-val" id="reg-a-hex">0x0A (10)</span>
+                    </div>
+                    <div class="switches-row switches-a">
+                      <button class="bit-btn active" data-bit="3">1</button>
+                      <button class="bit-btn" data-bit="2">0</button>
+                      <button class="bit-btn active" data-bit="1">1</button>
+                      <button class="bit-btn" data-bit="0">0</button>
+                    </div>
+                  </div>
+
+                  <!-- Register B -->
+                  <div class="bit-switch-group">
+                    <div class="switch-label">
+                      <span><i class="fas fa-toggle-on"></i> REGISTER B (4-BIT INPUT)</span>
+                      <span class="hex-val" id="reg-b-hex">0x03 (3)</span>
+                    </div>
+                    <div class="switches-row switches-b">
+                      <button class="bit-btn" data-bit="3">0</button>
+                      <button class="bit-btn" data-bit="2">0</button>
+                      <button class="bit-btn active" data-bit="1">1</button>
+                      <button class="bit-btn active" data-bit="0">1</button>
+                    </div>
+                  </div>
+
+                  <!-- ALU Opcode Selection -->
+                  <div class="opcode-select-group">
+                    <div class="switch-label">
+                      <span><i class="fas fa-cogs"></i> SELECT ALU OP (ISA DECODER)</span>
+                    </div>
+                    <div class="opcode-buttons">
+                      <button class="op-btn active" data-op="ADD">ADD (+)</button>
+                      <button class="op-btn" data-op="SUB">SUB (-)</button>
+                      <button class="op-btn" data-op="AND">AND (&)</button>
+                      <button class="op-btn" data-op="OR">OR (|)</button>
+                      <button class="op-btn" data-op="XOR">XOR (^)</button>
+                      <button class="op-btn" data-op="NAND">NAND (~&)</button>
+                      <button class="op-btn" data-op="NOR">NOR (~|)</button>
+                      <button class="op-btn" data-op="SHL">SHL (&lt;&lt;1)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Display & Status Flags Column -->
+                <div class="alu-display">
+                  <div class="alu-schematic-box">
+                    <div class="schematic-chip-title">
+                      <i class="fas fa-wave-square"></i> LIVE ALU EXECUTION OUTPUT [OUTPUT REG]
+                    </div>
+                    <div class="alu-result-val" id="alu-result-bin">1101</div>
+                    <div class="alu-metrics-row">
+                      <div>HEX: <span class="meta-val" id="alu-result-hex">0x0D</span></div>
+                      <div>DEC: <span class="meta-val" id="alu-result-dec">13</span></div>
+                      <div>CLOCK: <span class="meta-val" style="color:var(--color-primary);">100 MHz</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Processor Status Flags -->
+                  <div class="alu-flags-box">
+                    <div class="switch-label">
+                      <span><i class="fas fa-flag"></i> PROCESSOR STATUS REGISTER (FLAGS)</span>
+                    </div>
+                    <div class="flags-row">
+                      <div class="flag-badge" id="flag-z">ZERO (Z)</div>
+                      <div class="flag-badge" id="flag-c">CARRY (C)</div>
+                      <div class="flag-badge" id="flag-n">NEGATIVE (N)</div>
+                      <div class="flag-badge" id="flag-v">OVERFLOW (V)</div>
+                    </div>
+                  </div>
+
+                  <!-- Verilog HDL Live Snippet -->
+                  <pre class="verilog-snippet" id="verilog-live-display">
+// FPGA ALU Execution Pipeline Cycle
+assign reg_A = 4'b1010; // [DEC 10]
+assign reg_B = 4'b0011; // [DEC 3]
+always @(posedge clk_100MHz) begin
+  case (opcode)
+    OP_ADD: {carry_out, alu_out} &lt;= reg_A + reg_B;
+  endcase
+end // Result = 4'b1101</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: SEESAW VIPT Cache Bench -->
+          <div id="lab-panel-cache" class="lab-panel">
+            <div class="cache-card">
+              <div class="section-header" style="margin-bottom: 1.5rem; text-align: left;">
+                <span class="section-tag">VLSI Research: Virtually Indexed Physically Tagged</span>
+                <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: #fff;">
+                  SEESAW Latency-Balancing Architecture vs Conventional VIPT
+                </h3>
+                <p style="color: var(--color-text-muted); margin-top: 0.5rem; font-size: 0.95rem;">
+                  In traditional VIPT caches, virtual index lookup and TLB address translation are triggered concurrently. However, the data array access frequently finishes earlier than the physical tag comparison, causing an idle stall on the critical path. The <strong>SEESAW</strong> technique re-partitions pipeline timing stages to eliminate this latency.
+                </p>
+              </div>
+
+              <div class="cache-comp-grid">
+                <!-- Conventional VIPT -->
+                <div class="cache-arch-card">
+                  <div class="arch-card-header">
+                    <span class="arch-card-title">Standard VIPT Cache</span>
+                    <span class="arch-badge standard">Baseline</span>
+                  </div>
+                  <div class="latency-meter">
+                    <div class="meter-label-row">
+                      <span>Access Hit Latency:</span>
+                      <span style="color:#ff5555; font-weight:700;">1.85 ns</span>
+                    </div>
+                    <div class="meter-bar-track">
+                      <div class="meter-bar-fill std"></div>
+                    </div>
+                  </div>
+                  <ul class="cache-steps-list">
+                    <li>Virtual Index &amp; TLB Translation fire in parallel</li>
+                    <li>Tag comparison bottleneck causes idle stall</li>
+                    <li>Critical path delay limited by slower TLB branch</li>
+                    <li>Instruction cycle requires additional wait-state</li>
+                  </ul>
+                </div>
+
+                <!-- SEESAW Optimized VIPT -->
+                <div class="cache-arch-card highlight">
+                  <div class="arch-card-header">
+                    <span class="arch-card-title">SEESAW Optimized VIPT (Suvin V P)</span>
+                    <span class="arch-badge optimized">10-12% Faster</span>
+                  </div>
+                  <div class="latency-meter">
+                    <div class="meter-label-row">
+                      <span>Access Hit Latency:</span>
+                      <span style="color:var(--color-primary); font-weight:700;">1.63 ns (-12%)</span>
+                    </div>
+                    <div class="meter-bar-track">
+                      <div class="meter-bar-fill opt"></div>
+                    </div>
+                  </div>
+                  <ul class="cache-steps-list">
+                    <li>Dynamic phase shifting of tag and data lookup stages</li>
+                    <li>Equalizes latency distribution across cycle boundaries</li>
+                    <li>Eliminates tag-stall dead time before comparator hit</li>
+                    <li>Measurable throughput gain across L1 memory hierarchy</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PROJECTS SHOWCASE SECTION
+           ==================================================================== -->
+      <section id="projects">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Engineered Solutions &amp; Research</span>
+            <h2 class="section-title">Featured Project Vault</h2>
+            <p class="section-subtitle">
+              Measured performance enhancements spanning micro-architecture, FPGA synthesis, cryptographic routing, and automated security orchestration.
+            </p>
+          </div>
+
+          <div class="projects-filter-bar">
+            <button class="filter-btn active" data-filter="all">All Projects (6)</button>
+            <button class="filter-btn" data-filter="vlsi">VLSI &amp; FPGA</button>
+            <button class="filter-btn" data-filter="cyber">Security &amp; Networks</button>
+            <button class="filter-btn" data-filter="iot">IoT &amp; Automation</button>
+          </div>
+
+          <div class="projects-grid">
+            <!-- PROJECT 1: VIPT Cache SEESAW -->
+            <div class="project-card" data-category="vlsi research">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge">VLSI / Architecture</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">Enhancing Cache Hit Speed of VIPT Cache using SEESAW</h3>
+                <p class="project-desc">
+                  Conducted VLSI and computer architecture research to optimize cache hit latency in a Virtually Indexed Physically Tagged (VIPT) cache design.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-tachometer-alt"></i> Estimated 10-12% cache hit latency reduction
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">VLSI</span>
+                  <span class="tech-tag">Computer Architecture</span>
+                  <span class="tech-tag">VIPT Cache</span>
+                  <span class="tech-tag">SEESAW</span>
+                  <span class="tech-tag">Memory Systems</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="vipt">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- PROJECT 2: 4-Bit Processor on FPGA -->
+            <div class="project-card" data-category="vlsi fpga">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge">FPGA / Digital Logic</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">4-Bit Processor Design on FPGA</h3>
+                <p class="project-desc">
+                  Designed and implemented a 4-bit processor on FPGA using Verilog, supporting a basic instruction set architecture (ISA) with ALU, control unit, and pipeline.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-tachometer-alt"></i> Approx. 8% cycle time cut through logic optimization
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">Verilog HDL</span>
+                  <span class="tech-tag">FPGA</span>
+                  <span class="tech-tag">Custom ISA</span>
+                  <span class="tech-tag">ALU</span>
+                  <span class="tech-tag">Pipelines</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="fpga">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- PROJECT 3: Fisherman Route Finder -->
+            <div class="project-card" data-category="cyber iot">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge">Algorithms / Geospatial</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">Realtime Fisherman Shortest Route Finder</h3>
+                <p class="project-desc">
+                  Implemented Dijkstra's shortest-path algorithm to compute low-latency, fuel-efficient maritime navigation routes using real-time geospatial data.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-tachometer-alt"></i> 15% lower compute time vs naive path search
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">Dijkstra's DSA</span>
+                  <span class="tech-tag">Geospatial GIS</span>
+                  <span class="tech-tag">C++</span>
+                  <span class="tech-tag">Navigation</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="route">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- PROJECT 4: Residential Security & Orchestration -->
+            <div class="project-card" data-category="cyber iot">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge cyber">Cyber-Physical / IoT</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">Intelligent Residential Security &amp; Appliance Orchestration</h3>
+                <p class="project-desc">
+                  Developed an integrated security and smart system combining multi-sensor intrusion detection with automated home appliance power orchestration.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-shield-alt"></i> Lower false alarms + 10% energy efficiency boost
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">IoT Security</span>
+                  <span class="tech-tag">Intrusion Detection</span>
+                  <span class="tech-tag">Sensor Fusion</span>
+                  <span class="tech-tag">Embedded C</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="security">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- PROJECT 5: Shrimp Farm AI & IoT Telemetry -->
+            <div class="project-card" data-category="iot cyber">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge cyber">AI / IoT Telemetry</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">AI-Powered Shrimp Farm Alert &amp; Risk Prediction</h3>
+                <p class="project-desc">
+                  Engineered a real-time Telegram bot connecting IoT water quality sensors and weather data with an ML-based risk-prediction model.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-bell"></i> 20% improvement in early-warning alert precision
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">Telegram Bot API</span>
+                  <span class="tech-tag">ML Prediction</span>
+                  <span class="tech-tag">IoT Telemetry</span>
+                  <span class="tech-tag">Python</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="shrimp">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- PROJECT 6: Dual-Axis Photovoltaic System -->
+            <div class="project-card" data-category="vlsi iot">
+              <div>
+                <div class="card-top-row">
+                  <span class="project-category-badge">Hardware / Solar</span>
+                  <span class="project-affiliation"><i class="fas fa-university"></i> VIT Chennai</span>
+                </div>
+                <h3 class="project-title">Intelligent Dual-Axis Photovoltaic Alignment System</h3>
+                <p class="project-desc">
+                  Designed and implemented a dual-axis solar tracking gimbal to maximize photovoltaic energy capture using real-time astronomical sun tracking.
+                </p>
+                <div class="project-metrics-pill">
+                  <i class="fas fa-sun"></i> 15-18% energy gain compared to fixed panels
+                </div>
+                <div class="project-tags">
+                  <span class="tech-tag">Hardware Design</span>
+                  <span class="tech-tag">Solar Tracking</span>
+                  <span class="tech-tag">Actuators</span>
+                  <span class="tech-tag">Embedded C</span>
+                </div>
+              </div>
+              <div class="project-card-footer">
+                <button class="inspect-btn" data-project="solar">
+                  <i class="fas fa-search-plus"></i> Inspect Architecture
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TECHNICAL SKILLS & DEFENSIVE ARMORY
+           ==================================================================== -->
+      <section id="skills" class="lab-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Core Competencies &amp; Toolchain</span>
+            <h2 class="section-title">Technical Skills &amp; Armory</h2>
+            <p class="section-subtitle">
+              Dual mastery across bare-metal digital logic, software engineering, and defensive/offensive penetration testing.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <!-- 1. Hardware & System Design -->
+            <div class="skill-domain-card">
+              <div class="domain-header">
+                <div class="domain-icon"><i class="fas fa-microchip"></i></div>
+                <h3 class="domain-title">Hardware &amp; System Design</h3>
+              </div>
+              <div class="skill-items-list">
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">VLSI Fundamentals &amp; Digital Logic</span>
+                    <span class="skill-level">95%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">FPGA-Based Design &amp; Verilog HDL</span>
+                    <span class="skill-level">92%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Processor Architecture &amp; ISA Design</span>
+                    <span class="skill-level">90%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Cache Optimization &amp; Memory Hierarchy</span>
+                    <span class="skill-level">94%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 94%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Cybersecurity & Pentesting -->
+            <div class="skill-domain-card">
+              <div class="domain-header">
+                <div class="domain-icon" style="color: var(--color-accent); border-color: var(--color-accent);"><i class="fas fa-shield-virus"></i></div>
+                <h3 class="domain-title">Cybersecurity &amp; Pen-Testing</h3>
+              </div>
+              <div class="skill-items-list">
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Web Application Security &amp; OWASP</span>
+                    <span class="skill-level">90%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Network &amp; Wireless Security Auditing</span>
+                    <span class="skill-level">88%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Vulnerability Assessment &amp; SQL Injection</span>
+                    <span class="skill-level">92%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Password Cracking &amp; Brute-Force Testing</span>
+                    <span class="skill-level">85%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 85%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Software & Languages -->
+            <div class="skill-domain-card">
+              <div class="domain-header">
+                <div class="domain-icon"><i class="fas fa-code"></i></div>
+                <h3 class="domain-title">Programming &amp; Software</h3>
+              </div>
+              <div class="skill-items-list">
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Java (Core, OOP, Collections - Oracle Cert)</span>
+                    <span class="skill-level">95%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">C / C++ &amp; Embedded C</span>
+                    <span class="skill-level">92%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">Data Structures &amp; Algorithms (DSA)</span>
+                    <span class="skill-level">88%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 88%;"></div></div>
+                </div>
+                <div class="skill-item-row">
+                  <div class="skill-meta">
+                    <span class="skill-name">SQL &amp; Relational Databases</span>
+                    <span class="skill-level">85%</span>
+                  </div>
+                  <div class="skill-progress-bar"><div class="skill-progress-fill" style="width: 85%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools Armory Chips -->
+          <div style="margin-top: 3rem;">
+            <h4 style="font-family: var(--font-display); font-size: 1.1rem; color: #fff; margin-bottom: 1rem; text-align: center;">
+              INDUSTRY-STANDARD TOOLS &amp; PLATFORMS
+            </h4>
+            <div class="tools-tags-wrapper" style="justify-content: center;">
+              <span class="tool-chip"><i class="fas fa-bug"></i> Burp Suite</span>
+              <span class="tool-chip"><i class="fas fa-network-wired"></i> Nmap</span>
+              <span class="tool-chip"><i class="fas fa-search"></i> Nikto</span>
+              <span class="tool-chip"><i class="fas fa-database"></i> SQLmap</span>
+              <span class="tool-chip"><i class="fas fa-key"></i> Hydra</span>
+              <span class="tool-chip"><i class="fas fa-unlock"></i> John the Ripper</span>
+              <span class="tool-chip"><i class="fas fa-skull-crossbones"></i> Metasploit</span>
+              <span class="tool-chip"><i class="fas fa-stream"></i> Wireshark</span>
+              <span class="tool-chip"><i class="fas fa-wifi"></i> Aircrack-ng</span>
+              <span class="tool-chip"><i class="fas fa-satellite"></i> theHarvester</span>
+              <span class="tool-chip"><i class="fas fa-globe"></i> Shodan</span>
+              <span class="tool-chip"><i class="fas fa-satellite-dish"></i> Remote Sensing / GIS (ISRO)</span>
+              <span class="tool-chip"><i class="fab fa-git-alt"></i> Git</span>
+              <span class="tool-chip"><i class="fab fa-linux"></i> Linux CLI</span>
+              <span class="tool-chip"><i class="fas fa-microchip"></i> Xilinx Vivado / FPGA IDEs</span>
+              <span class="tool-chip"><i class="fas fa-code"></i> VS Code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           INTERACTIVE HACKER CLI TERMINAL (SuvinOS v1.0)
+           ==================================================================== -->
+      <section id="terminal">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Bare-Metal Command Interface</span>
+            <h2 class="section-title">SuvinOS v1.0 Terminal</h2>
+            <p class="section-subtitle">
+              Query Suvin's hardware specs, run live simulated penetration audits, and execute custom Verilog synthesis commands directly via the shell.
+            </p>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="terminal-dot dot-red"></span>
+                <span class="terminal-dot dot-yellow"></span>
+                <span class="terminal-dot dot-green"></span>
+              </div>
+              <div class="terminal-title">suvin@silicon-node:~ (bash 5.2.15)</div>
+              <div><i class="fas fa-lock" style="color: var(--color-primary); font-size: 0.75rem;"></i> SECURE TLS</div>
+            </div>
+
+            <div class="terminal-body" id="terminal-body">
+              <div class="terminal-line">
+                <span style="color: var(--color-primary); font-weight: 700;">Welcome to SuvinOS v1.0 [Hardware &amp; Cyber Telemetry Console]</span><br>
+                Type <span style="color: var(--color-accent); font-weight: 700;">'help'</span> to inspect available system commands, or try one of the quick triggers below.
+              </div>
+              
+              <div class="terminal-input-row">
+                <span class="terminal-prompt">guest@suvin-silicon:~$</span>
+                <input type="text" id="terminal-input" class="terminal-input-field" placeholder="type 'help', 'vipt', 'nmap', 'skills'..." autofocus>
+              </div>
+            </div>
+
+            <div class="terminal-quick-cmds">
+              <span style="color: var(--color-text-dim); margin-right: 0.4rem;">QUICK RUN:</span>
+              <button class="quick-cmd-btn" data-cmd="whoami">whoami</button>
+              <button class="quick-cmd-btn" data-cmd="vipt">vipt</button>
+              <button class="quick-cmd-btn" data-cmd="fpga">fpga</button>
+              <button class="quick-cmd-btn" data-cmd="skills">skills</button>
+              <button class="quick-cmd-btn" data-cmd="nmap">nmap</button>
+              <button class="quick-cmd-btn" data-cmd="audit">audit</button>
+              <button class="quick-cmd-btn" data-cmd="verilog">verilog</button>
+              <button class="quick-cmd-btn" data-cmd="matrix">matrix</button>
+              <button class="quick-cmd-btn" data-cmd="clear">clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CREDENTIALS, CERTIFICATIONS & EDUCATION VAULT
+           ==================================================================== -->
+      <section id="credentials" class="lab-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Institutional Validation</span>
+            <h2 class="section-title">Certifications &amp; Training</h2>
+            <p class="section-subtitle">
+              Rigorous credentials from premier institutions including Oracle, ISRO, and the Indian Institute of Science (IISc).
+            </p>
+          </div>
+
+          <div class="credentials-grid">
+            <!-- 1. Oracle Java -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">Oracle</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Certified</span>
+                </div>
+                <h3 class="cert-name">Oracle Java Foundations / Associate Certification</h3>
+                <p class="cert-detail">
+                  Demonstrated proficiency in Core Java, OOP paradigm architecture, Exception Handling mechanisms, and the Collections Framework.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. ISRO -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">Indian Space Research Organisation (ISRO)</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Certified</span>
+                </div>
+                <h3 class="cert-name">Remote Sensing, GIS and GNSS</h3>
+                <p class="cert-detail">
+                  Specialized satellite telemetry training in geospatial data handling, GIS mapping systems, and Global Navigation Satellite Systems (GNSS).
+                </p>
+              </div>
+            </div>
+
+            <!-- 3. IISc Bangalore -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">IISc Bangalore</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Winter School</span>
+                </div>
+                <h3 class="cert-name">CeNSE Winter School 2025 - Semiconductor Technology</h3>
+                <p class="cert-detail">
+                  Advanced training at the Centre for Nano Science and Engineering (CeNSE), Indian Institute of Science Bangalore, on semiconductor fabrication, cleanrooms, and VLSI physics.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4. Cyber Security Penetration Testing -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">OffensOnline</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Certified</span>
+                </div>
+                <h3 class="cert-name">Cyber Security: Penetration Testing, Web &amp; Wireless Security</h3>
+                <p class="cert-detail">
+                  Hands-on vulnerability testing, web application penetration, wireless exploitation protocols, and defensive hardening.
+                </p>
+              </div>
+            </div>
+
+            <!-- 5. IIT Bombay Spoken Tutorial -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">IIT Bombay (NMEICT)</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Completed</span>
+                </div>
+                <h3 class="cert-name">C / C++ / Python Spoken Tutorial</h3>
+                <p class="cert-detail">
+                  Structured computational foundations and systems programming certified through the National Mission on Education via ICT.
+                </p>
+              </div>
+            </div>
+
+            <!-- 6. Trade & Technical Certifications -->
+            <div class="cert-card">
+              <div>
+                <div class="cert-org-row">
+                  <span class="cert-issuer">NSQF &amp; Trade Authorities</span>
+                  <span class="cert-verified-stamp"><i class="fas fa-check-circle"></i> Certified</span>
+                </div>
+                <h3 class="cert-name">Auto Electrical &amp; Electronics (Phase 1 &amp; 2)</h3>
+                <p class="cert-detail">
+                  National Skills Qualifications Framework certification in electrical wiring, domestic appliances, and circuit diagnostics.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Timeline -->
+          <div class="education-wrapper">
+            <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 2rem;">
+              <i class="fas fa-graduation-cap" style="color: var(--color-primary);"></i> Academic Milestones
+            </h3>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="timeline-period">Expected 2027</span>
+              <h4 class="timeline-title">Bachelor of Technology (B.Tech) - Electronics and Computer Engineering</h4>
+              <p class="timeline-sub">Vellore Institute of Technology (VIT Chennai) • Chennai, India</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="timeline-period">2022</span>
+              <h4 class="timeline-title">12th Grade - Computer Science (Above 90%)</h4>
+              <p class="timeline-sub">GVHSS Madappally • Kerala, India</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <span class="timeline-period">2020</span>
+              <h4 class="timeline-title">Technical High School (Above 95%)</h4>
+              <p class="timeline-sub">GTHSS Vadakara • Kerala, India</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CONTACT & SECURE COMMS
+           ==================================================================== -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Direct Transmission</span>
+            <h2 class="section-title">Secure Communications</h2>
+            <p class="section-subtitle">
+              Ready to collaborate on VLSI/FPGA hardware design, cache optimization research, or security engineering.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Channel Info -->
+            <div class="comms-card">
+              <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: #fff; margin-bottom: 1rem;">
+                <i class="fas fa-satellite-dish" style="color: var(--color-primary);"></i> Coordinates &amp; Frequencies
+              </h3>
+              <p style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.6;">
+                Feel free to reach out for research discussions, engineering internships, or full-time opportunities.
+              </p>
+
+              <div class="contact-channels-list">
+                <a href="mailto:suvinvinodd@gmail.com" class="contact-channel-item">
+                  <div class="channel-icon"><i class="fas fa-envelope"></i></div>
+                  <div class="channel-meta">
+                    <span class="channel-label">Official Email</span>
+                    <span class="channel-val">suvinvinodd@gmail.com</span>
+                  </div>
+                </a>
+
+                <a href="tel:+918590931655" class="contact-channel-item">
+                  <div class="channel-icon"><i class="fas fa-phone-alt"></i></div>
+                  <div class="channel-meta">
+                    <span class="channel-label">Secure Voice / Mobile</span>
+                    <span class="channel-val">+91 8590931655</span>
+                  </div>
+                </a>
+
+                <div class="contact-channel-item">
+                  <div class="channel-icon"><i class="fas fa-map-marker-alt"></i></div>
+                  <div class="channel-meta">
+                    <span class="channel-label">Geographic Station</span>
+                    <span class="channel-val">Chennai / Kerala, India</span>
+                  </div>
+                </div>
+
+                <div class="contact-channel-item">
+                  <div class="channel-icon"><i class="fas fa-running"></i></div>
+                  <div class="channel-meta">
+                    <span class="channel-label">Leadership &amp; Activities</span>
+                    <span class="channel-val">Sports Club Organizer, VIT Chennai (2025-Present, 50+ participants)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transmission Form -->
+            <div class="comms-card">
+              <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: #fff; margin-bottom: 1rem;">
+                <i class="fas fa-paper-plane" style="color: var(--color-primary);"></i> Transmit Message
+              </h3>
+
+              <form id="secure-contact-form">
+                <div class="form-group">
+                  <label class="form-label">CALLSIGN / NAME</label>
+                  <input type="text" class="form-control" placeholder="Dr. Jane Doe / Recruiter" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">RETURN COMM FREQUENCY (EMAIL)</label>
+                  <input type="email" class="form-control" placeholder="jane@semiconductor-labs.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">TRANSMISSION PAYLOAD</label>
+                  <textarea class="form-control" placeholder="Discussing FPGA hardware synthesis, VIPT cache optimization, or cybersecurity role..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                  <i class="fas fa-shield-alt"></i> TRANSMIT SECURE MESSAGE
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         FOOTER
+         ==================================================================== -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          &copy; 2026 SUVIN V P • VIT Chennai. Synthesized with Three.js &amp; Web Audio API.
+        </div>
+        <div class="footer-links">
+          <a href="#hero" class="footer-link">Top of Node</a>
+          <a href="#lab" class="footer-link">Hardware Lab</a>
+          <a href="#projects" class="footer-link">Projects</a>
+          <a href="#terminal" class="footer-link">Terminal</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================
+       PROJECT DEEP INSPECTION MODAL
+       ==================================================================== -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      <span class="section-tag" id="modal-domain">VLSI Architecture</span>
+      <h3 style="font-family: var(--font-display); font-size: 1.5rem; color: #fff; margin: 0.5rem 0 1rem;" id="modal-title">
+        Project Title
+      </h3>
+      <div class="project-metrics-pill" id="modal-metric" style="margin-bottom: 1.25rem;">
+        Key Impact
+      </div>
+      <p style="color: var(--color-text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem;" id="modal-desc">
+        Detailed description...
+      </p>
+      <div style="margin-bottom: 1rem;">
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-text-muted);">TECHNOLOGY STACK:</span>
+        <div class="project-tags" id="modal-tags" style="margin-top: 0.5rem;"></div>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('project-modal').classList.remove('open')">
+        Close Schematic
+      </button>
+    </div>
+  </div>
+
+  <!-- CDN Dependencies: Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- Application Logic -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/hardware-sim.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
